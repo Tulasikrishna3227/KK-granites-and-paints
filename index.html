@@ -1,200 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KK Granites & Paints</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--green:#0f2318;--green-mid:#1a3a2a;--gold:#c9a84c;--gold-light:#e2c97e;--cream:#f5f0e8;}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{background:var(--green);font-family:'DM Sans',sans-serif;min-height:100vh;color:var(--cream);overflow-x:hidden;}
-.bg-pattern{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(201,168,76,0.03) 40px,rgba(201,168,76,0.03) 41px),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(201,168,76,0.03) 40px,rgba(201,168,76,0.03) 41px);}
-.container{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:0 0 40px;}
-.header{text-align:center;padding:36px 24px 28px;border-bottom:1px solid rgba(201,168,76,0.2);}
-.logo-ring{width:68px;height:68px;border-radius:50%;border:2px solid var(--gold);background:var(--green-mid);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--gold);letter-spacing:2px;position:relative;}
-.logo-ring::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(201,168,76,0.25);}
-.shop-name{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--gold-light);}
-.shop-tagline{font-size:11px;color:rgba(245,240,232,0.45);letter-spacing:2px;text-transform:uppercase;margin-top:5px;}
-.offer-badge{display:inline-block;margin-top:14px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold-light);font-size:12px;padding:5px 14px;border-radius:20px;letter-spacing:0.5px;}
-.form-body{padding:26px 24px 0;}
-.field{margin-bottom:20px;}
-label{display:block;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
-input[type="text"],input[type="tel"]{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:13px 15px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--cream);outline:none;transition:border-color .2s,background .2s;}
-input::placeholder{color:rgba(245,240,232,0.3);}
-input:focus{border-color:var(--gold);background:rgba(201,168,76,0.06);}
-.chips{display:flex;flex-wrap:wrap;gap:8px;}
-.chip{padding:8px 15px;border-radius:6px;border:1px solid rgba(201,168,76,0.25);background:rgba(255,255,255,0.03);font-size:13px;color:rgba(245,240,232,0.7);cursor:pointer;transition:all .15s;user-select:none;font-family:'DM Sans',sans-serif;}
-.chip:active{transform:scale(0.96);}
-.chip.active{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold-light);font-weight:500;}
-.divider{display:flex;align-items:center;gap:12px;margin:26px 0;opacity:0.3;}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gold);}
-.divider span{font-size:10px;letter-spacing:2px;color:var(--gold);}
-.submit-btn{width:100%;padding:15px;background:var(--gold);border:none;border-radius:8px;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--green);cursor:pointer;letter-spacing:0.5px;transition:all .2s;position:relative;overflow:hidden;margin-top:6px;}
-.submit-btn:active{transform:scale(0.98);}
-.btn-shine{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shine 2.5s infinite;}
-@keyframes shine{0%{left:-100%}50%,100%{left:150%}}
-.loading-screen{display:none;text-align:center;padding:60px 24px;}
-.spinner{width:46px;height:46px;border:2px solid rgba(201,168,76,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px;}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-text{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);margin-bottom:6px;}
-.loading-sub{font-size:13px;color:rgba(245,240,232,0.4);}
-.result-screen{display:none;padding:28px 24px;}
-.result-check{width:62px;height:62px;border-radius:50%;background:rgba(201,168,76,0.12);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:26px;}
-.result-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold-light);text-align:center;margin-bottom:5px;}
-.result-sub{font-size:13px;color:rgba(245,240,232,0.5);text-align:center;margin-bottom:24px;}
-.tip-card{background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:20px;font-size:14px;color:rgba(245,240,232,0.8);line-height:1.7;margin-bottom:16px;text-align:center;}
-.contact-strip{background:var(--green-mid);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px;border:1px solid rgba(201,168,76,0.15);}
-.contact-icon{width:36px;height:36px;border-radius:50%;background:rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-.contact-text{font-size:13px;}
-.contact-text strong{color:var(--gold-light);display:block;font-size:14px;}
-.contact-text span{color:rgba(245,240,232,0.5);font-size:12px;}
-.new-btn{width:100%;padding:13px;background:transparent;border:1px solid rgba(201,168,76,0.3);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--gold);cursor:pointer;}
-.footer{text-align:center;padding:18px 24px 0;font-size:11px;color:rgba(245,240,232,0.2);letter-spacing:0.5px;}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KK Granites & Paints</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --green: #0f2318;
+      --green-mid: #1a3a2a;
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --cream: #f5f0e8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--green);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201, 168, 76, 0.03) 40px, rgba(201, 168, 76, 0.03) 41px), repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201, 168, 76, 0.03) 40px, rgba(201, 168, 76, 0.03) 41px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 0 0 40px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 36px 24px 28px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .logo-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      position: relative;
+    }
+
+    .logo-ring::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+
+    .shop-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .shop-tagline {
+      font-size: 11px;
+      color: rgba(245, 240, 232, 0.45);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold-light);
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-body {
+      padding: 26px 24px 0;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 9px;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--cream);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+
+    input::placeholder {
+      color: rgba(245, 240, 232, 0.3);
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, 0.06);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.7);
+      cursor: pointer;
+      transition: all .15s;
+      user-select: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip.active {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0;
+      opacity: 0.3;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .divider span {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--gold);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--green);
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all .2s;
+      position: relative;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shine 2.5s infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        left: -100%
+      }
+
+      50%,
+      100% {
+        left: 150%
+      }
+    }
+
+    .loading-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 2px solid rgba(201, 168, 76, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .loading-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.4);
+    }
+
+    .result-screen {
+      display: none;
+      padding: 28px 24px;
+    }
+
+    .result-check {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 26px;
+    }
+
+    .result-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .result-sub {
+      font-size: 13px;
+      color: rgba(245, 240, 232, 0.5);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 14px;
+      color: rgba(245, 240, 232, 0.8);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .contact-strip {
+      background: var(--green-mid);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      font-size: 13px;
+    }
+
+    .contact-text strong {
+      color: var(--gold-light);
+      display: block;
+      font-size: 14px;
+    }
+
+    .contact-text span {
+      color: rgba(245, 240, 232, 0.5);
+      font-size: 12px;
+    }
+
+    .new-btn {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px 24px 0;
+      font-size: 11px;
+      color: rgba(245, 240, 232, 0.2);
+      letter-spacing: 0.5px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="bg-pattern"></div>
-<div class="container">
+  <div class="bg-pattern"></div>
+  <div class="container">
 
 
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="logo-ring">KK</div>
-    <div class="shop-name">KK Granites &amp; Paints</div>
-    <div class="shop-tagline">Guntur, Andhra Pradesh</div>
-    <div class="offer-badge">&#10022; Free Callback on Enquiry</div>
-  </div>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-ring">KK</div>
+      <div class="shop-name">KK Granites &amp; Paints</div>
+      <div class="shop-tagline">Guntur, Andhra Pradesh</div>
+      <div class="offer-badge">&#10022; Free Callback on Enquiry</div>
+    </div>
 
-  <!-- FORM -->
-  <div id="formScreen">
-    <div class="form-body">
-      <div class="field">
-        <label>Your Name</label>
-        <input type="text" id="cname" placeholder="e.g. Ravi Kumar">
-      </div>
-      <div class="field">
-        <label>Phone Number</label>
-        <input type="tel" id="cphone" placeholder="e.g. 98765 43210">
-      </div>
-      <div class="field">
-        <label>What do you need?</label>
-        <div class="chips" id="materialChips">
-          <div class="chip" onclick="toggleMulti(this)">Granite</div>
-          <div class="chip" onclick="toggleMulti(this)">Marble</div>
-          <div class="chip" onclick="toggleMulti(this)">Tiles</div>
-          <div class="chip" onclick="toggleMulti(this)">Wall Paint</div>
-          <div class="chip" onclick="toggleMulti(this)">Quartz</div>
-          <div class="chip" onclick="toggleMulti(this)">Sanitary</div>
+    <!-- FORM -->
+    <div id="formScreen">
+      <div class="form-body">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="cname" placeholder="e.g. Ravi Kumar">
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="cphone" placeholder="e.g. 98765 43210">
+        </div>
+        <div class="field">
+          <label>What do you need?</label>
+          <div class="chips" id="materialChips">
+            <div class="chip" onclick="toggleMulti(this)">Granite</div>
+            <div class="chip" onclick="toggleMulti(this)">Marble</div>
+            <div class="chip" onclick="toggleMulti(this)">Tiles</div>
+            <div class="chip" onclick="toggleMulti(this)">Wall Paint</div>
+            <div class="chip" onclick="toggleMulti(this)">Quartz</div>
+            <div class="chip" onclick="toggleMulti(this)">Sanitary</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quantity</label>
+          <input type="text" id="cquantity" placeholder="e.g. 200 sq ft, 10 bags, 5 boxes">
+        </div>
+        <div class="field">
+          <label>Usage</label>
+          <div class="chips">
+            <div class="chip" onclick="toggleSingle(this,'usage')">Flooring</div>
+            <div class="chip" onclick="toggleSingle(this,'usage')">Kitchen</div>
+            <div class="chip" onclick="toggleSingle(this,'usage')">Bathroom</div>
+            <div class="chip" onclick="toggleSingle(this,'usage')">Walls</div>
+            <div class="chip" onclick="toggleSingle(this,'usage')">Exterior</div>
+          </div>
+        </div>
+        <div class="divider"><span>&#10022;</span></div>
+        <button class="submit-btn" onclick="submitForm()">
+          <span class="btn-shine"></span>
+          Get Free Callback
+        </button>
+        <div class="footer" style="margin-top:18px">
+          D.No:266, JKC College Main Road, Guntur &nbsp;|&nbsp; 95500 19091
         </div>
       </div>
-      <div class="field">
-        <label>Quantity</label>
-        <input type="text" id="cquantity" placeholder="e.g. 200 sq ft, 10 bags, 5 boxes">
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="spinner"></div>
+      <div class="loading-text">Submitting your enquiry...</div>
+      <div class="loading-sub">Please wait a moment</div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-screen" id="resultScreen">
+      <div style="text-align:center">
+        <div class="result-check">&#10003;</div>
       </div>
-      <div class="field">
-        <label>Usage</label>
-        <div class="chips">
-          <div class="chip" onclick="toggleSingle(this,'usage')">Flooring</div>
-          <div class="chip" onclick="toggleSingle(this,'usage')">Kitchen</div>
-          <div class="chip" onclick="toggleSingle(this,'usage')">Bathroom</div>
-          <div class="chip" onclick="toggleSingle(this,'usage')">Walls</div>
-          <div class="chip" onclick="toggleSingle(this,'usage')">Exterior</div>
+      <div class="result-title">Thank You!</div>
+      <div class="result-sub">We have received your enquiry</div>
+      <div class="tip-card">
+        Our team will review your requirements and
+        <strong style="color:var(--gold-light)">contact you shortly</strong>
+        with the best price for you.
+      </div>
+      <div class="contact-strip">
+        <div class="contact-icon">&#128222;</div>
+        <div class="contact-text">
+          <strong>95500 19091 &nbsp;|&nbsp; 97058 51666</strong>
+          <span>Call us directly for faster response</span>
         </div>
       </div>
-      <div class="divider"><span>&#10022;</span></div>
-      <button class="submit-btn" onclick="submitForm()">
-        <span class="btn-shine"></span>
-        Get Free Callback
-      </button>
-      <div class="footer" style="margin-top:18px">
-        D.No:266, JKC College Main Road, Guntur &nbsp;|&nbsp; 95500 19091
+      <div class="contact-strip">
+        <div class="contact-icon">&#128205;</div>
+        <div class="contact-text">
+          <strong>Visit Our Showroom</strong>
+          <span>D.No:266, JKC College Main Road, Beside Orion Hotel, Near Axis Bank, Jayanthi Nagar, Guntur</span>
+        </div>
       </div>
+      <button class="new-btn" onclick="resetForm()">Submit Another Enquiry</button>
     </div>
+
   </div>
+  <script>
+    const WEBHOOK_URL = 'https://repair-resubmit-absently.ngrok-free.dev/webhook/kk-granites-lead';
+    const singleGroups = {};
 
-  <!-- LOADING -->
-  <div class="loading-screen" id="loadingScreen">
-    <div class="spinner"></div>
-    <div class="loading-text">Submitting your enquiry...</div>
-    <div class="loading-sub">Please wait a moment</div>
-  </div>
+    function toggleMulti(el) { el.classList.toggle('active'); }
 
-  <!-- RESULT -->
-  <div class="result-screen" id="resultScreen">
-    <div style="text-align:center"><div class="result-check">&#10003;</div></div>
-    <div class="result-title">Thank You!</div>
-    <div class="result-sub">We have received your enquiry</div>
-    <div class="tip-card">
-      Our team will review your requirements and
-      <strong style="color:var(--gold-light)">contact you shortly</strong>
-      with the best price for you.
-    </div>
-    <div class="contact-strip">
-      <div class="contact-icon">&#128222;</div>
-      <div class="contact-text">
-        <strong>95500 19091 &nbsp;|&nbsp; 97058 51666</strong>
-        <span>Call us directly for faster response</span>
-      </div>
-    </div>
-    <div class="contact-strip">
-      <div class="contact-icon">&#128205;</div>
-      <div class="contact-text">
-        <strong>Visit Our Showroom</strong>
-        <span>D.No:266, JKC College Main Road, Beside Orion Hotel, Near Axis Bank, Jayanthi Nagar, Guntur</span>
-      </div>
-    </div>
-    <button class="new-btn" onclick="resetForm()">Submit Another Enquiry</button>
-  </div>
+    function toggleSingle(el, group) {
+      document.querySelectorAll('[onclick="toggleSingle(this,\'' + group + '\')"]').forEach(function (c) { c.classList.remove('active'); });
+      el.classList.add('active');
+      singleGroups[group] = el.textContent;
+    }
 
-</div>
-<script>
-  const WEBHOOK_URL = 'https://abc123.ngrok-free.app/webhook/kk-granites-lead';
-  const singleGroups = {};
+    function getMultiSelected(id) {
+      return Array.from(document.querySelectorAll('#' + id + ' .chip.active')).map(function (c) { return c.textContent; }).join(', ') || 'Not specified';
+    }
 
-  function toggleMulti(el) { el.classList.toggle('active'); }
+    function show(id) {
+      ['formScreen', 'loadingScreen', 'resultScreen'].forEach(function (s) { document.getElementById(s).style.display = 'none'; });
+      document.getElementById(id).style.display = 'block';
+    }
 
-  function toggleSingle(el, group) {
-    document.querySelectorAll('[onclick="toggleSingle(this,\''+group+'\')"]').forEach(function(c){ c.classList.remove('active'); });
-    el.classList.add('active');
-    singleGroups[group] = el.textContent;
-  }
+    async function submitForm() {
+      var name = document.getElementById('cname').value.trim() || 'Customer';
+      var phone = document.getElementById('cphone').value.trim() || 'Not provided';
+      var material = getMultiSelected('materialChips');
+      var area = document.getElementById('cquantity').value.trim() || 'Not specified';
+      var usage = singleGroups['usage'] || 'Not specified';
+      show('loadingScreen');
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, phone: phone, material: material, area: area, usage: usage })
+        });
+      } catch (e) { }
+      show('resultScreen');
+    }
 
-  function getMultiSelected(id) {
-    return Array.from(document.querySelectorAll('#'+id+' .chip.active')).map(function(c){ return c.textContent; }).join(', ') || 'Not specified';
-  }
-
-  function show(id) {
-    ['formScreen','loadingScreen','resultScreen'].forEach(function(s){ document.getElementById(s).style.display='none'; });
-    document.getElementById(id).style.display='block';
-  }
-
-  async function submitForm() {
-    var name     = document.getElementById('cname').value.trim() || 'Customer';
-    var phone    = document.getElementById('cphone').value.trim() || 'Not provided';
-    var material = getMultiSelected('materialChips');
-    var area     = document.getElementById('cquantity').value.trim() || 'Not specified';
-    var usage    = singleGroups['usage'] || 'Not specified';
-    show('loadingScreen');
-    try {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, phone: phone, material: material, area: area, usage: usage })
-      });
-    } catch(e) {}
-    show('resultScreen');
-  }
-
-  function resetForm() {
-    document.getElementById('cname').value = '';
-    document.getElementById('cphone').value = '';
-    document.getElementById('cquantity').value = '';
-    document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
-    Object.keys(singleGroups).forEach(function(k){ delete singleGroups[k]; });
-    show('formScreen');
-  }
-</script>
+    function resetForm() {
+      document.getElementById('cname').value = '';
+      document.getElementById('cphone').value = '';
+      document.getElementById('cquantity').value = '';
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      Object.keys(singleGroups).forEach(function (k) { delete singleGroups[k]; });
+      show('formScreen');
+    }
+  </script>
 </body>
+
 </html>
